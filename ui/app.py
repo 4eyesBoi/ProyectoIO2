@@ -1,4 +1,5 @@
 # Este es el archivo principal para el FRONT usando streamlit. No modificar si no es necesario, el backend esta en la carpeta "model". La conección con el BACK está en este archivo, específicamente en la función "resolver_problema" que se importa desde "model.solver". Cualquier cambio en el backend debe reflejarse aquí para mostrar los resultados correctamente. En caso de cambio y no funcionamiento, reiniciar el servidor de streamlit.
+from agent.interpreter import interpretar_resultado
 
 import streamlit as st
 
@@ -305,6 +306,24 @@ if st.button("Resolver problema", use_container_width=True):
             "mediante CBC Solver."
         )
 
+        st.divider()
+
+        st.markdown(
+            "<h2 style='text-align:center;'>Análisis del Agente IA</h2>",
+            unsafe_allow_html=True
+        )
+
+        with st.spinner("El agente IA está analizando la solución..."):
+
+            analisis = interpretar_resultado(
+                tipo,
+                variables,
+                restricciones,
+                resultado
+            )
+
+        st.write(analisis)
+
 
     elif estado == "Infeasible":
 
@@ -336,3 +355,4 @@ if st.button("Resolver problema", use_container_width=True):
             f"No se pudo resolver el problema.\n\n"
             f"Estado del solver: {estado}"
         )
+

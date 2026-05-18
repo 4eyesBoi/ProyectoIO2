@@ -22,7 +22,7 @@ st.markdown(
     David Sánchez Acero - 20232020049 <br>
     Juan Camilo Carvajal Camargo - 20232020026 <br>
     Juan David Bejarano Cristancho - 20232020056 <br>
-    Giovanni Esteban Moreno Rondon - 20211020063
+    Giovanny Esteban Moreno Rondon - 20211020063
     </p>
     """,
     unsafe_allow_html=True
